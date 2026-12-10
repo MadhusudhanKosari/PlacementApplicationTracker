@@ -132,50 +132,45 @@ controller. The application includes:
 - Centralized handling of unexpected server errors.
 The frontend displays loading, validation, error, empty, and success
 states while communicating with the API.
-Screenshots
-Application Dashboard
+## Screenshots
 
-Search and Filter
+### Application Dashboard
 
-Code0 -- AI-Assisted Development Evidence
-Code0 in VS Code was used as a development assistant for selected
-code-review and analysis activities. It was used to review existing
-code, identify potential issues, prepare a manual testing checklist, and
-assess the project structure.
+![PlaceTrack Dashboard](screenshots/Dashboard.jpeg)
 
-The following screenshots are the saved evidence from the Code0
-sessions:
-Code0 Activity Evidence 1
+### Search and Filter
 
-Code0 Activity Evidence 2
+![PlaceTrack Search and Filter](screenshots/d1.jpeg)
 
-Code0 Activity Evidence 3
+---
 
-Activities performed with Code0
-1. Backend server review: Reviewed the Express server setup and
-   discussed its middleware, route mounting, and error-handling
-   structure. No files were modified during this review.
-2. React and frontend review: Reviewed the main React component,
-   API service, state management, effects, form handling, and search
-   behavior. Potential issues were assessed, and relevant changes were
-   implemented and verified independently.
-3. Backend validation review: Reviewed the request validators,
-   Mongoose model, and routes. Suggestions were evaluated, and selected
-   validation and schema improvements were implemented by the
-   developer.
-4. Manual API testing checklist: Used Code0 to prepare a checklist
-   of API test cases. The checklist was intended for manual
-   verification; Code0 was not represented as having executed those
-   tests.
-5. Architecture and code quality review: Reviewed the overall
-   separation of frontend, API service, routes, controllers,
-   validators, and database model, and considered possible future
-   improvements.
-Code0 provided suggestions and analysis; the developer reviewed the
-recommendations, made the code changes, and performed independent
-verification. Code0 did not directly modify project files during the
-documented review activities.
-AI-Assisted Development
+## Code0 – AI-Assisted Development Evidence
+
+Code0 in VS Code was used as a development assistant for selected code-review and analysis activities. It helped review existing code, identify potential issues, prepare a manual testing checklist, and assess the project architecture.
+
+The following screenshots document actual Code0 sessions.
+
+### Activity 1 – Backend Server Review
+
+![Code0 Activity 1](screenshots/p0.jpeg)
+
+### Activity 2 – React and Frontend Review
+
+![Code0 Activity 2](screenshots/p1.jpeg)
+
+### Activity 3 – Backend Validation Review
+
+![Code0 Activity 3](screenshots/p2.jpeg)
+
+### Activities performed with Code0
+
+1. **Backend server review:** Reviewed Express server setup, middleware, route mounting, and error handling.
+2. **React and frontend review:** Reviewed React state management, effects, API calls, form handling, and search behavior.
+3. **Backend validation review:** Reviewed request validators, Mongoose schema, and backend routes.
+4. **Manual API testing checklist:** Generated a checklist of API test cases for independent manual verification.
+5. **Architecture and code quality review:** Reviewed project structure, code organization, and potential improvements.
+
+Code0 provided suggestions and analysis. The developer independently evaluated recommendations, implemented selected changes, and verified the application. Code0 did not directly modify project files during the documented review activities.AI-Assisted Development
 AI assistance was used selectively to support code understanding,
 review, and test planning. The developer remained responsible for
 implementation decisions, code changes, and verification. The Code0
