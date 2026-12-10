@@ -4,16 +4,18 @@ const mongoose = require("mongoose");
 const applicationSchema = new mongoose.Schema(
     {
         company: {
-            type: String,
-            required: true,
-            trim: true
-        },
+    type: String,
+    required: true,
+    trim: true,
+    maxlength: 100
+},
 
-        role: {
-            type: String,
-            required: true,
-            trim: true
-        },
+role: {
+    type: String,
+    required: true,
+    trim: true,
+    maxlength: 100
+},
 
         status: {
             type: String,
@@ -33,19 +35,22 @@ const applicationSchema = new mongoose.Schema(
         },
 
         location: {
-            type: String,
-            trim: true
-        },
+    type: String,
+    trim: true,
+    maxlength: 100
+},
 
         jobUrl: {
-            type: String,
-            trim: true
-        },
+    type: String,
+    trim: true,
+    maxlength: 2048
+},
 
         notes: {
-            type: String,
-            trim: true
-        },
+    type: String,
+    trim: true,
+    maxlength: 1000
+},
 
         interviewDate: {
             type: Date,

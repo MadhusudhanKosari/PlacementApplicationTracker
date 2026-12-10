@@ -30,35 +30,71 @@ const createApplicationValidation = [
         .withMessage("Invalid application status"),
 
     body("appliedDate")
-        .optional({ values: "falsy" })
-        .isISO8601()
-        .withMessage("Enter a valid application date"),
+    .optional()
+    .isISO8601({ strict: true, strictSeparator: true })
+    .withMessage("Enter a valid application date"),
 
     body("location")
-        .optional({ values: "falsy" })
-        .trim()
-        .isLength({ max: 100 })
-        .withMessage("Location cannot exceed 100 characters"),
+    .optional({ values: "undefined" })
+    .isString()
+    .withMessage("Location must be a string")
+    .bail()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage("Location cannot exceed 100 characters"),
 
     body("jobUrl")
-        .optional({ values: "falsy" })
-        .trim()
-        .isURL({ require_protocol: true, protocols: ["http", "https"] })
-        .withMessage("Enter a valid HTTP or HTTPS job URL"),
+    .optional({ values: "undefined" })
+    .isString()
+    .withMessage("Job URL must be a string")
+    .bail()
+    .trim()
+    .if((value) => value !== "")
+    .isURL({ require_protocol: true, protocols: ["http", "https"] })
+    .withMessage("Enter a valid HTTP or HTTPS job URL"),
 
     body("interviewDate")
-        .optional({ values: "falsy" })
-        .isISO8601()
-        .withMessage("Enter a valid interview date"),
+    .optional({ values: "null" })
+    .isISO8601({ strict: true, strictSeparator: true })
+    .withMessage("Enter a valid interview date"),
 
     body("notes")
-        .optional({ values: "falsy" })
-        .trim()
-        .isLength({ max: 1000 })
-        .withMessage("Notes cannot exceed 1000 characters")
+    .optional({ values: "undefined" })
+    .isString()
+    .withMessage("Notes must be a string")
+    .bail()
+    .trim()
+    .isLength({ max: 1000 })
+    .withMessage("Notes cannot exceed 1000 characters")
 ];
 
 const updateApplicationValidation = [
+    body().custom((value) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+        throw new Error("Request body must be an object");
+    }
+
+    const allowedFields = [
+        "company",
+        "role",
+        "status",
+        "appliedDate",
+        "location",
+        "jobUrl",
+        "interviewDate",
+        "notes"
+    ];
+
+    const hasAllowedField = allowedFields.some((field) =>
+        Object.prototype.hasOwnProperty.call(value, field)
+    );
+
+    if (!hasAllowedField) {
+        throw new Error("At least one valid field is required for an update");
+    }
+
+    return true;
+}),
     body("company")
         .optional()
         .trim()
@@ -81,32 +117,42 @@ const updateApplicationValidation = [
         .withMessage("Invalid application status"),
 
     body("appliedDate")
-        .optional({ values: "falsy" })
-        .isISO8601()
-        .withMessage("Enter a valid application date"),
+    .optional()
+    .isISO8601({ strict: true, strictSeparator: true })
+    .withMessage("Enter a valid application date"),
 
     body("location")
-        .optional({ values: "falsy" })
-        .trim()
-        .isLength({ max: 100 })
-        .withMessage("Location cannot exceed 100 characters"),
+    .optional({ values: "undefined" })
+    .isString()
+    .withMessage("Location must be a string")
+    .bail()
+    .trim()
+    .isLength({ max: 100 })
+    .withMessage("Location cannot exceed 100 characters"),
 
     body("jobUrl")
-        .optional({ values: "falsy" })
-        .trim()
-        .isURL({ require_protocol: true, protocols: ["http", "https"] })
-        .withMessage("Enter a valid HTTP or HTTPS job URL"),
+    .optional({ values: "undefined" })
+    .isString()
+    .withMessage("Job URL must be a string")
+    .bail()
+    .trim()
+    .if((value) => value !== "")
+    .isURL({ require_protocol: true, protocols: ["http", "https"] })
+    .withMessage("Enter a valid HTTP or HTTPS job URL"),
 
     body("interviewDate")
-        .optional({ values: "falsy" })
-        .isISO8601()
-        .withMessage("Enter a valid interview date"),
+    .optional({ values: "null" })
+    .isISO8601({ strict: true, strictSeparator: true })
+    .withMessage("Enter a valid interview date"),
 
     body("notes")
-        .optional({ values: "falsy" })
-        .trim()
-        .isLength({ max: 1000 })
-        .withMessage("Notes cannot exceed 1000 characters")
+    .optional({ values: "undefined" })
+    .isString()
+    .withMessage("Notes must be a string")
+    .bail()
+    .trim()
+    .isLength({ max: 1000 })
+    .withMessage("Notes cannot exceed 1000 characters")
 ];
 
 const validateRequest = (req, res, next) => {

@@ -84,14 +84,39 @@ const updateApplication = async (req, res) => {
         message: "Invalid application ID"
     });
 }
-        const application = await Application.findByIdAndUpdate(
-            req.params.id,
-            req.body,
-            {
-                new: true,
-                runValidators: true
-            }
-        );
+//         if (req.body.interviewDate === null) {
+//     req.body.$unset = { interviewDate: 1 };
+//     delete req.body.interviewDate;
+// }
+        const allowedFields = [
+    "company",
+    "role",
+    "status",
+    "appliedDate",
+    "location",
+    "jobUrl",
+    "interviewDate",
+    "notes"
+];
+
+const updateData = {};
+
+allowedFields.forEach((field) => {
+    if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+        updateData[field] = req.body[field];
+    }
+});
+
+if (req.body.interviewDate === null) {
+    delete updateData.interviewDate;
+    updateData.$unset = { interviewDate: 1 };
+}
+
+const application = await Application.findByIdAndUpdate(
+    req.params.id,
+    updateData,
+    { returnDocument: "after", runValidators: true }
+);
 
         if (!application) {
             return res.status(404).json({

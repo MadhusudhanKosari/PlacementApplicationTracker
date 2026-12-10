@@ -162,9 +162,7 @@ function App() {
     notes: formData.notes.trim() || null,
 }
 
-if (formData.interviewDate) {
-    applicationData.interviewDate = formData.interviewDate
-}
+applicationData.interviewDate = formData.interviewDate || null;
 
       if (editingId) {
         await updateApplication(editingId, applicationData)
