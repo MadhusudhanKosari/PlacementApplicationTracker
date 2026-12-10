@@ -1561,3 +1561,392 @@
     font-size: 10px;
   }
 }
+
+/* ==========================================
+   PlaceTrack - Final Responsive Layout
+   UI ONLY - Existing functionality unchanged
+   ========================================== */
+
+/* Prevent accidental page-level horizontal overflow */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.app-layout {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .topbar {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .page-content {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 700px) {
+
+  /* Change desktop side-by-side layout to vertical */
+  .app-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Full-width compact mobile navigation */
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    flex-shrink: 0;
+    padding: 12px 15px;
+    gap: 12px;
+  }
+
+  .brand {
+    justify-content: flex-start;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .brand > span {
+    display: inline;
+    font-size: 17px;
+  }
+
+  .sidebar-section-label {
+    display: none;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .nav-link,
+  .nav-link:not(.active),
+  .nav-link.active {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 6px;
+  }
+
+  .nav-icon {
+    width: auto;
+    font-size: 15px;
+  }
+
+  .nav-link.active {
+    box-shadow: inset 0 -2px #77A69B;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  /* Main content */
+  .main-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+  }
+
+  .breadcrumb {
+    font-size: 11px;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+
+  .topbar-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 14px;
+  }
+
+  /* Heading */
+  .page-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .page-heading h1 {
+    font-size: 25px;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .page-heading .primary-button {
+    align-self: flex-start;
+    min-height: 42px;
+  }
+
+  /* Dashboard statistics */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    min-width: 0;
+    padding: 13px;
+  }
+
+  .stat-top {
+    font-size: 11px;
+  }
+
+  .stat-icon {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+  }
+
+  .stat-value {
+    margin-top: 12px;
+    font-size: 25px;
+  }
+
+  .stat-caption {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  /* Applications panel */
+  .applications-panel {
+    width: 100%;
+    min-width: 0;
+    border-radius: 7px;
+  }
+
+  .panel-heading {
+    padding: 16px 13px;
+    align-items: flex-start;
+  }
+
+  .panel-heading h2 {
+    font-size: 15px;
+  }
+
+  .panel-heading p {
+    max-width: 230px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .record-count {
+    flex-shrink: 0;
+    font-size: 10px;
+  }
+
+  /* Search and status filter */
+  .table-toolbar {
+    padding: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+    height: 42px;
+  }
+
+  .search-box input {
+    font-size: 13px;
+  }
+
+  .filter-select {
+    width: 100%;
+    height: 42px;
+    font-size: 13px;
+  }
+
+  /* Only the table scrolls horizontally */
+  .table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .applications-table {
+    width: 1150px;
+    min-width: 1150px;
+  }
+
+  .applications-table th,
+  .applications-table td {
+    padding: 13px 12px;
+  }
+
+  .page-footer {
+    padding-top: 18px;
+    font-size: 10px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .application-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100dvh - 24px);
+    margin: 0 auto;
+    padding: 18px;
+    overflow-y: auto;
+  }
+
+  .application-modal form {
+    gap: 13px;
+  }
+
+  .application-modal input,
+  .application-modal textarea,
+  .form-status-select {
+    font-size: 14px;
+  }
+
+  .modal-actions {
+    position: sticky;
+    bottom: -18px;
+    padding: 12px 0 4px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Small phones */
+@media (max-width: 390px) {
+  .page-content {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .sidebar {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .nav-link,
+  .nav-link:not(.active),
+  .nav-link.active {
+    gap: 5px;
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 10px;
+  }
+
+  .stat-top {
+    font-size: 10px;
+  }
+
+  .stat-value {
+    font-size: 23px;
+  }
+
+  .stat-caption {
+    font-size: 9px;
+  }
+
+  .panel-heading {
+    gap: 6px;
+  }
+
+  .record-count {
+    padding: 5px 6px;
+  }
+
+  .modal-actions {
+    gap: 7px;
+  }
+
+  .modal-actions button {
+    flex: 1;
+    padding-left: 9px;
+    padding-right: 9px;
+    font-size: 11px;
+  }
+}
+
+/* Very narrow screens */
+@media (max-width: 340px) {
+  .brand {
+    font-size: 15px;
+  }
+
+  .nav-link,
+  .nav-link:not(.active),
+  .nav-link.active {
+    font-size: 10px;
+  }
+
+  .stat-top {
+    font-size: 9px;
+  }
+}
